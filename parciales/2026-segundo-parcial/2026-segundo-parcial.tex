@@ -1,0 +1,202 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Sans}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor,fancyhdr,titlesec,adjustbox}
+\definecolor{azulUN}{HTML}{123D65}
+\definecolor{acento}{HTML}{147D85}
+\titleformat{\section}{\Large\bfseries\color{azulUN}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{azulUN}}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{acento}}{}{0pt}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{azulUN}ÁLGEBRA LINEAL · UNAHUR}
+\fancyhead[R]{\small Material de estudio no oficial}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Segundo parcial · 1C 2026},
+  pdfauthor={Javier Pereyra · Material de estudio asistido por IA},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Segundo parcial · 1C 2026}
+\author{Javier Pereyra · Material de estudio asistido por IA}
+\date{}
+
+\begin{document}
+\maketitle
+
+Modelo histórico UNAHUR. Fuente de referencia: Segundo\_pacial 1C 2026,
+Álgebra Lineal 1401.. Consignas abreviadas/reformuladas; no se adjunta
+el original.
+
+\begin{quote}
+Material de estudio no oficial, elaborado con asistencia de IA. Las
+consignas se reformulan.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 1}\label{ejercicio-1}
+
+L=(5/6, -1, 14/3)+λ(1/2, -3/5, 14/5), plano por (1,1,−1) con normal
+(3,−2,1). Decidir si son subespacios y hallar la intersección.
+
+\textbf{Solución.}
+
+L contiene el origen con λ=−5/3. El plano satisface 3x−2y+z=0, contiene
+el origen. Son subespacios. Sustituimos en el plano: 11/2t=-55/6;
+t=-5/3. Punto (0, 0, 0). La intersección es el subespacio \{0\},
+dimensión cero.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 2}\label{ejercicio-2}
+
+S=span\{(1,−1,5),(2,3,1),(−1,−9,13)\}. Obtener ecuación de pertenencia,
+dimensión y decidir para u=(2,4,−1), w=(1,1,3).
+
+\textbf{Solución.}
+
+Columnas generadoras:
+
+\[
+\begin{bmatrix}1 & 2 & -1 \\ -1 & 3 & -9 \\ 5 & 1 & 13\end{bmatrix}.
+\]
+
+Reducida:
+
+\[
+\begin{bmatrix}1 & 0 & 3 \\ 0 & 1 & -2 \\ 0 & 0 & 0\end{bmatrix}.
+\]
+
+Pivotes en columnas 1, 2; rango 2. Base: (1, -1, 5), (2, 3, 1).
+Dimensión 2. Normal al generado: (-16, 9, 5), ecuación
+\(- 16 b_{1} + 9 b_{2} + 5 b_{3}\)=0. u da -1; w da 8. Pertenecen si y
+solo si el resultado es cero.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 3}\label{ejercicio-3}
+
+Determinar LI/LD de
+
+\[
+\begin{bmatrix}2 & -1 \\ 4 & 0\end{bmatrix},
+\]
+
+\[
+\begin{bmatrix}0 & -3 \\ 1 & 5\end{bmatrix},
+\]
+
+\[
+\begin{bmatrix}4 & 1 \\ 7 & -5\end{bmatrix};
+\]
+
+si LD, expresar una por las restantes.
+
+\textbf{Solución.}
+
+\textbf{1.}
+
+\[
+\begin{gathered}\begin{bmatrix}2 & 0 & 4 \\ -1 & -3 & 1 \\ 4 & 1 & 7 \\ 0 & 5 & -5\end{bmatrix}\\[3pt]\Downarrow\\[3pt]\begin{bmatrix}1 & 0 & 2 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{bmatrix}\end{gathered}.
+\]
+
+Rango=2, número de vectores=3. \textbf{LD}. Relación no trivial:
+coeficientes (-2, 1, 1). La tercera es dos veces la primera menos la
+segunda.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 4}\label{ejercicio-4}
+
+Determinar α para dimensiones 1, 2 y 3 del generado de
+(1,4,−2),(2,1,α),(−1,α,2), con bases.
+
+\textbf{Solución.}
+
+Las dos primeras columnas son siempre LI (menor −7). Dimensión 1
+imposible. det A=\(- \left(a + 4\right)^{2}\). Fuera de {[}-4{]},
+dimensión 3 con base el conjunto original. Para {[}-4{]}, dimensión 2 y
+una base es \{(1,4,−2),(2,1,α)\}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 5}\label{ejercicio-5}
+
+V/F: ℝ² sin (1,2) es subespacio; agregar un vector a un conjunto LD
+conserva dependencia; tres LI de ℝ³ forman base; una ecuación homogénea
+no nula en ℝ¹⁰⁰ tiene núcleo de dim 99.
+
+\textbf{Solución.}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\tightlist
+\item
+  F: (−1,−2) pertenece pero su opuesto no. b) V: extensión de una
+  relación no trivial con coeficiente 0. c) V: LI y cardinal igual a la
+  dimensión. d) V: rango 1, por rango--nulidad 100−1=99.
+\end{enumerate}
+
+\end{document}

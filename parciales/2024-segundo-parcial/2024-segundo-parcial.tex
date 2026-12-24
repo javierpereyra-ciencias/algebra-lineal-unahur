@@ -1,0 +1,205 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Sans}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor,fancyhdr,titlesec,adjustbox}
+\definecolor{azulUN}{HTML}{123D65}
+\definecolor{acento}{HTML}{147D85}
+\titleformat{\section}{\Large\bfseries\color{azulUN}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{azulUN}}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{acento}}{}{0pt}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{azulUN}ÁLGEBRA LINEAL · UNAHUR}
+\fancyhead[R]{\small Material de estudio no oficial}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Segundo parcial · 2024},
+  pdfauthor={Javier Pereyra · Material de estudio asistido por IA},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Segundo parcial · 2024}
+\author{Javier Pereyra · Material de estudio asistido por IA}
+\date{}
+
+\begin{document}
+\maketitle
+
+Modelo histórico UNAHUR. Fuente de referencia: Segundo Parcial Álgebra
+Lineal, primer cuatrimestre 2024.. Consignas abreviadas/reformuladas; no
+se adjunta el original.
+
+\begin{quote}
+Material de estudio no oficial, elaborado con asistencia de IA. Las
+consignas se reformulan.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 1}\label{ejercicio-1}
+
+Obtener una base entera, dimensión e interpretación geométrica de las
+soluciones de x−2y+3z=0, x+y+z=0.
+
+\textbf{Solución.}
+
+Restamos la segunda a la primera: −3y+2z=0. Si y=2t, z=3t; x=−5t.
+Entonces S=span\{(−5,2,3)\}, dimensión 1; recta por el origen.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 2}\label{ejercicio-2}
+
+Diagonalizar
+
+\[
+\begin{bmatrix}1 & 2 \\ 2 & 4\end{bmatrix}
+\]
+
+y hallar A¹⁰⁰.
+
+\textbf{Solución.}
+
+\textbf{Idea.} Resolver det(λI − A)=0 y luego (A−λI)v=0.
+
+Polinomio: \(λ \left(λ - 5\right)\).
+
+\begin{itemize}
+\tightlist
+\item
+  λ = 0; multiplicidad algebraica 1; base del autoespacio: (-2, 1).
+\item
+  λ = 5; multiplicidad algebraica 1; base del autoespacio: (1/2, 1).
+\end{itemize}
+
+P =
+
+\[
+\begin{bmatrix}-2 & 1 \\ 1 & 2\end{bmatrix},
+\]
+
+D =
+
+\[
+\begin{bmatrix}0 & 0 \\ 0 & 5\end{bmatrix},
+\]
+
+P⁻¹ =
+
+\[
+\begin{bmatrix}- \frac{2}{5} & \frac{1}{5} \\ \frac{1}{5} & \frac{2}{5}\end{bmatrix}.
+\]
+
+Por lo tanto A=PDP⁻¹. Para \(A^{100}=PD^{100}P^{-1}\), se eleva cada
+autovalor a 100 sin expandir los enteros enormes.
+
+También A²=5A, luego A¹⁰⁰=5⁹⁹A (forma exacta compacta).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 3}\label{ejercicio-3}
+
+Obtener determinante, adjunta e inversa de
+
+\[
+\begin{bmatrix}1 & -2 & 3 \\ -3 & 1 & 2 \\ 3 & 2 & -1\end{bmatrix}.
+\]
+
+\textbf{Solución.}
+
+Desarrollo por la primera fila: (1)·(1)·(-5) + (-2)·(-1)·(-3) +
+(3)·(1)·(-9) = \textbf{-38}.
+
+Cofactores:
+
+\[
+\begin{bmatrix}-5 & 3 & -9 \\ 4 & -10 & -8 \\ -7 & -11 & -5\end{bmatrix}.
+\]
+
+Adjunta (transpuesta de cofactores):
+
+\[
+\begin{bmatrix}-5 & 4 & -7 \\ 3 & -10 & -11 \\ -9 & -8 & -5\end{bmatrix}.
+\]
+
+A⁻¹=Adj(A)/det(A)=
+
+\[
+\begin{bmatrix}\frac{5}{38} & - \frac{2}{19} & \frac{7}{38} \\ - \frac{3}{38} & \frac{5}{19} & \frac{11}{38} \\ \frac{9}{38} & \frac{4}{19} & \frac{5}{38}\end{bmatrix}.
+\]
+
+Se verifica A·Adj(A)=det(A)I.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Ejercicio 4}\label{ejercicio-4}
+
+T lineal envía (1,0,1),(1,1,0),(1,1,1) a (3,−3),(3,1),(4,−2). Hallar
+T(1,8,−2).
+
+\textbf{Solución.}
+
+Los tres vectores forman una base porque det(V)=1. Resolver Vc=z da
+c=(-7, 3, 5). Por linealidad T(z)=Wc=(8, 14).
+
+\end{document}
