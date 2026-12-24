@@ -2,12 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 .temporal*
-
-# Auxiliares LaTeX
-*.aux
-*.log
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
+node_modules/

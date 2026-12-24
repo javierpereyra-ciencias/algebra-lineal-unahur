@@ -2,22 +2,38 @@
 
 [← Volver al índice](../../README.md) · [Descargar en PDF](2023-tema-1.pdf)
 
-Modelo histórico UNAHUR. Fuente de referencia: Primer parcial Matemática II 755, Tema 1, 2023. Incluye contenidos que no pertenecen estrictamente a Álgebra Lineal.. Consignas abreviadas/reformuladas; no se adjunta el original.
+Modelo tomado en la UNAHUR (Matemática II, 2023. Incluye congruencias e inducción, que no son temas de Álgebra Lineal). No se incluye el examen original.
 
-> Material de estudio no oficial, elaborado con asistencia de IA. Las consignas se reformulan.
+> Material de un estudiante, no oficial, elaborado con asistencia de IA. Las consignas están reformuladas. Puede tener errores.
 
 ---
 
 ### Ejercicio 1
 
-Invertir $`\begin{bmatrix}0 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 1\end{bmatrix}`$ mediante Gauss–Jordan y calcular det por la primera columna.
+**a)** Hallá por Gauss–Jordan la inversa de $`A = \begin{bmatrix}0 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 1\end{bmatrix}.`$ **b)** Calculá su determinante desarrollando por la primera columna.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-Determinante: -1. Reducimos $`\begin{bmatrix}0 & 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 & 1\end{bmatrix}`$ por F1 ↔ F3; F1 ← F1 − (1)F2; F2 ← F2 − (1)F3. Obtenemos $`\begin{bmatrix}1 & 0 & 0 & 0 & -1 & 1 \\ 0 & 1 & 0 & -1 & 1 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0\end{bmatrix}`$. **Inversa:** $`\begin{bmatrix}0 & -1 & 1 \\ -1 & 1 & 0 \\ 1 & 0 & 0\end{bmatrix}`$. Se verifica AA⁻¹=I.
+**a)** Ponemos la identidad a la derecha y reducimos por filas hasta que aparezca a la izquierda:
 
-Expandiendo por la primera columna queda el menor de (3,1): det[[0,1],[1,1]]=−1. det A=−1.
+$`\begin{bmatrix}0 & 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 & 1\end{bmatrix}`$
+
+F₁ ↔ F₃:
+
+$`\begin{bmatrix}1 & 1 & 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0\end{bmatrix}`$
+
+F₁ → F₁ − F₃; F₂ → F₂ − F₃:
+
+$`\begin{bmatrix}1 & 1 & 0 & -1 & 0 & 1 \\ 0 & 1 & 0 & -1 & 1 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0\end{bmatrix}`$
+
+F₁ → F₁ − F₂:
+
+$`\begin{bmatrix}1 & 0 & 0 & 0 & -1 & 1 \\ 0 & 1 & 0 & -1 & 1 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0\end{bmatrix}`$
+
+**Inversa:** $`\begin{bmatrix}0 & -1 & 1 \\ -1 & 1 & 0 \\ 1 & 0 & 0\end{bmatrix}`$
+
+**b)** En la primera columna solo hay un 1, en la fila 3, que lleva signo +: $`\det A = 1 \cdot \begin{vmatrix}0 & 1 \\ 1 & 1\end{vmatrix} = -1.`$
 
 </details>
 
@@ -25,18 +41,42 @@ Expandiendo por la primera columna queda el menor de (3,1): det[[0,1],[1,1]]=−
 
 ### Ejercicio 2
 
-Clasificar según α: 2x+2y+αz=1, 2x+αy+8z=3; dar solución de los casos posibles.
+Para el sistema $`2x+2y+\alpha z=1;`$ $`2x+\alpha y+8z=3`$: **a)** decidí para qué valores de $`\alpha`$ es incompatible, compatible indeterminado o compatible determinado; **b)** elegí un valor de cada caso posible, resolvelo y decí si el conjunto solución es un punto, una recta o un plano.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-F₂−F₁ da (α−2)y+(8−α)z=2. Es imposible anular ambos coeficientes simultáneamente (α no puede ser 2 y 8 a la vez). Rango siempre 2, con 3 incógnitas: **SCI para todo α**, nunca SI ni SCD. Para α=2: **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
+**a)** Con F₂ → F₂ − F₁ la segunda ecuación queda $`(\alpha-2)y+(8-\alpha)z=2.`$
 
-$`\begin{bmatrix}2 & 2 & 2 & 1 \\ 2 & 2 & 8 & 3\end{bmatrix}`$ → $`\begin{bmatrix}1 & 1 & 0 & \frac{1}{6} \\ 0 & 0 & 1 & \frac{1}{3}\end{bmatrix}`$.
+Los dos coeficientes no pueden ser cero a la vez, porque $`\alpha`$ no puede valer 2 y 8 al mismo tiempo. Entonces siempre hay dos pivotes, y como hay tres incógnitas queda una libre.
 
-Operaciones: F1 ← F1/(2); F2 ← F2 − (2)F1; F2 ← F2/(6); F1 ← F1 − (1)F2.
+**El sistema es compatible indeterminado para todo α real.** Nunca es incompatible ni determinado.
 
-Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( \frac{1}{6} - x_{2}, \  x_{2}, \  \frac{1}{3}\right)`$. Variables libres: x_2. Se verifica sustituyendo en las ecuaciones originales. Geométricamente una recta.
+**b)** Elegimos α = 2. Escribimos la matriz ampliada y reducimos por filas:
+
+$`\begin{bmatrix}2 & 2 & 2 & 1 \\ 2 & 2 & 8 & 3\end{bmatrix}`$
+
+F₂ → F₂ − F₁:
+
+$`\begin{bmatrix}2 & 2 & 2 & 1 \\ 0 & 0 & 6 & 2\end{bmatrix}`$
+
+F₂ → F₂/2:
+
+$`\begin{bmatrix}2 & 2 & 2 & 1 \\ 0 & 0 & 3 & 1\end{bmatrix}`$
+
+F₁ → 3F₁ − 2F₂:
+
+$`\begin{bmatrix}6 & 6 & 0 & 1 \\ 0 & 0 & 3 & 1\end{bmatrix}`$
+
+F₁ → F₁/6; F₂ → F₂/3:
+
+$`\begin{bmatrix}1 & 1 & 0 & \frac{1}{6} \\ 0 & 0 & 1 & \frac{1}{3}\end{bmatrix}`$
+
+**Sistema compatible indeterminado (SCI): tiene infinitas soluciones.**
+
+$`x = \frac{1}{6} - y;`$ $`z = \frac{1}{3},`$ con $`y`$ libre.
+
+Hay una sola variable libre: **el conjunto solución es una recta**.
 
 </details>
 
@@ -44,12 +84,14 @@ Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( \frac{1}
 
 ### Ejercicio 3
 
-A de orden 3 satisface F₁+F₂=F₃. Decidir compatibilidad para b=(1,2,4) e inversibilidad.
+Sea $`A`$ una matriz de $`3\times 3`$ en la que la fila 1 más la fila 2 da la fila 3. **a)** Demostrá que $`Ax = \begin{bmatrix}1 \\ 2 \\ 4\end{bmatrix}`$ no tiene solución. **b)** ¿Es inversible $`A`$?
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-La tercera ecuación tiene la misma izquierda que la suma de las dos primeras, pero 1+2≠4. SI. Las filas son LD: det A=0, no invertible.
+**a)** Si sumamos las dos primeras ecuaciones, el lado izquierdo es igual al de la tercera. Entonces los términos independientes también tendrían que sumar: $`1+2=4.`$ Es falso, así que **no hay solución**.
+
+**b)** **No es inversible.** Si lo fuera, el sistema tendría solución para cualquier $`b.`$ También se ve porque una fila es combinación de las otras y el determinante es 0.
 
 </details>
 
@@ -57,12 +99,16 @@ La tercera ecuación tiene la misma izquierda que la suma de las dos primeras, p
 
 ### Ejercicio 4
 
-Resolver 18x≡30 (mód 42).
+Resolvé $`18x\equiv 30`$ (mód 42) y expresá las soluciones módulo 42.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-mcd(18,42)=6 divide 30. Dividiendo: 3x≡5 (mód 7); inverso de 3 es 5, entonces x≡4 (mód 7). Módulo 42: 4,11,18,25,32,39. Cada residuo satisface la congruencia.
+El máximo común divisor de 18 y 42 es 6, y 6 divide a 30: hay 6 soluciones módulo 42.
+
+Dividimos todo por 6: $`3x\equiv 5`$ (mód 7). Multiplicamos por 5, porque $`3\cdot 5=15\equiv 1`$ (mód 7): $`x\equiv 25\equiv 4`$ (mód 7).
+
+Sumando 7 desde el 4 salen todas: **4, 11, 18, 25, 32 y 39** (mód 42).
 
 </details>
 
@@ -70,11 +116,19 @@ mcd(18,42)=6 divide 30. Dividiendo: 3x≡5 (mód 7); inverso de 3 es 5, entonces
 
 ### Ejercicio 5
 
-Demostrar por inducción la divisibilidad por 11 de 3^(2n+2)+2^(6n+1).
+Probá por inducción que $`3^{2n+2}+2^{6n+1}`$ es divisible por 11 para todo $`n`$ natural.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-Base n=0: 9+2=11 (si ℕ empieza en 1, también vale). Hipótesis Sₙ divisible por 11. Sₙ₊₁=9·3^(2n+2)+64·2^(6n+1)=9Sₙ+55·2^(6n+1), ambos múltiplos de 11. Concluye por inducción.
+Llamamos $`S_n=3^{2n+2}+2^{6n+1}.`$
+
+**Base.** $`S_0=9+2=11.`$ Si los naturales empiezan en 1: $`S_1=81+128=209=11\cdot 19.`$
+
+**Paso inductivo.** Suponemos que $`S_n`$ es múltiplo de 11. Entonces:
+
+$`S_{n+1}`$ $`=9\cdot 3^{2n+2}+64\cdot 2^{6n+1}`$ $`=9S_n+55\cdot 2^{6n+1}`$
+
+Los dos términos son múltiplos de 11: el primero por hipótesis y el segundo porque $`55=5\cdot 11.`$ **Vale para todo n.**
 
 </details>

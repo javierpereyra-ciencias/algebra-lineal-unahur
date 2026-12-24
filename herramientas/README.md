@@ -1,4 +1,6 @@
-# Herramientas de verificación y generación
+# Herramientas
+
+Generan las páginas, los gráficos y los PDF. No hace falta instalar nada para leer el material.
 
 Desde la raíz del repositorio:
 
@@ -6,11 +8,15 @@ Desde la raíz del repositorio:
 python -m pip install -r herramientas/requirements.txt
 python herramientas/generar_soluciones.py
 python herramientas/graficos.py
-python herramientas/generar_pdf.py
+cd herramientas && npm install && node generar_pdf.mjs
 ```
 
-Los resultados son exactos (racionales) cuando la consigna lo permite. El generador comprueba en tiempo de ejecución reducciones por filas contra RREF de SymPy, soluciones por sustitución, inversas mediante productos, bases del núcleo mediante rango y nulidad, y diagonalización mediante PDP⁻¹.
+| Archivo | Para qué sirve |
+|---|---|
+| `unidades_1_2_3.py`, `unidades_4_5_6.py`, `examenes.py` | Las consignas y las explicaciones. Para corregir un ejercicio, se edita acá y no en el README de la unidad. |
+| `ayudas.py` | Redacta los pasos: reducción por filas, determinantes, rectas, planos, bases y autovalores. |
+| `paginas.py` | Arma las páginas y parte las fórmulas largas para que entren en el celular. |
+| `graficos.py` | Dibuja los gráficos de la unidad 4. |
+| `generar_pdf.mjs` | Pasa cada página a PDF. Necesita Node.js y Chrome. |
 
-Para recompilar los PDFs necesitás **Pandoc, XeLaTeX** (TeX Live o MiKTeX), las fuentes DejaVu Sans y Latin Modern Math y los paquetes habituales de LaTeX. El generador conserva un archivo `.tex` por unidad y examen, con matrices, fracciones y expresiones matemáticas compuestas en LaTeX. No es necesario instalar nada para leer los PDF ya generados.
-
-Las demostraciones y los razonamientos escritos se deben contrastar con las definiciones y el material de clase: la comprobación computacional no certifica las explicaciones en castellano ni la transcripción completa de todas las consignas.
+Al generar se comprueban con números exactos las reducciones por filas, las soluciones de los sistemas, las inversas, las bases y las diagonalizaciones. Si una cuenta no da, el programa se detiene. Las explicaciones y las demostraciones no se comprueban solas.

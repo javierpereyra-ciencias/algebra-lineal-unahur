@@ -2,22 +2,52 @@
 
 [← Volver al índice](../../README.md) · [Descargar en PDF](2023-tema-2.pdf)
 
-Modelo histórico UNAHUR. Fuente de referencia: Primer parcial Matemática II 755, Tema 2, 2023.. Consignas abreviadas/reformuladas; no se adjunta el original.
+Modelo tomado en la UNAHUR (Matemática II, 2023. Incluye congruencias e inducción, que no son temas de Álgebra Lineal). No se incluye el examen original.
 
-> Material de estudio no oficial, elaborado con asistencia de IA. Las consignas se reformulan.
+> Material de un estudiante, no oficial, elaborado con asistencia de IA. Las consignas están reformuladas. Puede tener errores.
 
 ---
 
 ### Ejercicio 1
 
-Invertir $`\begin{bmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{bmatrix}`$ y calcular el determinante.
+**a)** Hallá por Gauss–Jordan la inversa de $`A = \begin{bmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{bmatrix}.`$ **b)** Calculá su determinante.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-Determinante: 4. Reducimos $`\begin{bmatrix}2 & -1 & 0 & 1 & 0 & 0 \\ -1 & 2 & -1 & 0 & 1 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1\end{bmatrix}`$ por F1 ← F1/(2); F2 ← F2 − (-1)F1; F2 ← F2/(3/2); F1 ← F1 − (-1/2)F2; F3 ← F3 − (-1)F2; F3 ← F3/(4/3); F1 ← F1 − (-1/3)F3; F2 ← F2 − (-2/3)F3. Obtenemos $`\begin{bmatrix}1 & 0 & 0 & \frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\ 0 & 1 & 0 & \frac{1}{2} & 1 & \frac{1}{2} \\ 0 & 0 & 1 & \frac{1}{4} & \frac{1}{2} & \frac{3}{4}\end{bmatrix}`$. **Inversa:** $`\begin{bmatrix}\frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\ \frac{1}{2} & 1 & \frac{1}{2} \\ \frac{1}{4} & \frac{1}{2} & \frac{3}{4}\end{bmatrix}`$. Se verifica AA⁻¹=I.
+**a)** Ponemos la identidad a la derecha y reducimos por filas hasta que aparezca a la izquierda:
 
-Desarrollo por la primera fila: (2)·(1)·(3) + (-1)·(-1)·(-2) + (0)·(1)·(1) = **4**.
+$`\begin{bmatrix}2 & -1 & 0 & 1 & 0 & 0 \\ -1 & 2 & -1 & 0 & 1 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1\end{bmatrix}`$
+
+F₁ ↔ F₂; F₁ → −F₁; F₂ → F₂ − 2F₁:
+
+$`\begin{bmatrix}1 & -2 & 1 & 0 & -1 & 0 \\ 0 & 3 & -2 & 1 & 2 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1\end{bmatrix}`$
+
+F₂ ↔ F₃; F₂ → −F₂; F₃ → F₃ − 3F₂:
+
+$`\begin{bmatrix}1 & -2 & 1 & 0 & -1 & 0 \\ 0 & 1 & -2 & 0 & 0 & -1 \\ 0 & 0 & 4 & 1 & 2 & 3\end{bmatrix}`$
+
+F₁ → 4F₁ − F₃; F₂ → 2F₂ + F₃:
+
+$`\begin{bmatrix}4 & -8 & 0 & -1 & -6 & -3 \\ 0 & 2 & 0 & 1 & 2 & 1 \\ 0 & 0 & 4 & 1 & 2 & 3\end{bmatrix}`$
+
+F₁ → F₁ + 4F₂:
+
+$`\begin{bmatrix}4 & 0 & 0 & 3 & 2 & 1 \\ 0 & 2 & 0 & 1 & 2 & 1 \\ 0 & 0 & 4 & 1 & 2 & 3\end{bmatrix}`$
+
+F₁ → F₁/4; F₂ → F₂/2; F₃ → F₃/4:
+
+$`\begin{bmatrix}1 & 0 & 0 & \frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\ 0 & 1 & 0 & \frac{1}{2} & 1 & \frac{1}{2} \\ 0 & 0 & 1 & \frac{1}{4} & \frac{1}{2} & \frac{3}{4}\end{bmatrix}`$
+
+**Inversa:** $`\begin{bmatrix}\frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\ \frac{1}{2} & 1 & \frac{1}{2} \\ \frac{1}{4} & \frac{1}{2} & \frac{3}{4}\end{bmatrix}`$
+
+**b)** Desarrollamos por la primera fila, con signos alternados +, −, +. Los menores son:
+
+$`M_{11} = \begin{vmatrix}2 & -1 \\ -1 & 2\end{vmatrix} = 3`$
+
+$`M_{12} = \begin{vmatrix}-1 & -1 \\ 0 & 2\end{vmatrix} = -2`$
+
+Entonces el determinante es $`2 \cdot 3 + (-2) = 4.`$
 
 </details>
 
@@ -25,18 +55,42 @@ Desarrollo por la primera fila: (2)·(1)·(3) + (-1)·(-1)·(-2) + (0)·(1)·(1)
 
 ### Ejercicio 2
 
-Clasificar el sistema x−2y+4z=α; 2x+3y−z=β; 3x+y+3z=γ.
+Para el sistema $`x-2y+4z=\alpha;`$ $`2x+3y-z=\beta;`$ $`3x+y+3z=\gamma`$: **a)** decidí para qué ternas $`(\alpha,\beta,\gamma)`$ es incompatible, compatible indeterminado o compatible determinado; **b)** elegí una terna de cada caso posible, resolvelo y decí si el conjunto solución es un punto, una recta o un plano.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-La tercera fila es suma de las dos primeras. Si γ≠α+β, SI; si γ=α+β, SCI porque las dos primeras filas son LI. SCD imposible. Ejemplo (1,2,3): **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
+**a)** El lado izquierdo de la tercera ecuación es la suma de los otros dos. Con F₃ → F₃ − F₁ − F₂ queda $`0=\gamma-\alpha-\beta.`$
 
-$`\begin{bmatrix}1 & -2 & 4 & 1 \\ 2 & 3 & -1 & 2 \\ 3 & 1 & 3 & 3\end{bmatrix}`$ → $`\begin{bmatrix}1 & 0 & \frac{10}{7} & 1 \\ 0 & 1 & - \frac{9}{7} & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$.
+- Si $`\gamma\neq\alpha+\beta`$: **incompatible**.
+- Si $`\gamma=\alpha+\beta`$: quedan dos ecuaciones independientes para tres incógnitas, **compatible indeterminado**.
+- **Nunca** es compatible determinado.
 
-Operaciones: F2 ← F2 − (2)F1; F3 ← F3 − (3)F1; F2 ← F2/(7); F1 ← F1 − (-2)F2; F3 ← F3 − (7)F2.
+**b)** Elegimos $`(1,2,3),`$ que cumple $`3=1+2.`$ Escribimos la matriz ampliada y reducimos por filas:
 
-Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( 1 - \frac{10 x_{3}}{7}, \  \frac{9 x_{3}}{7}, \  x_{3}\right)`$. Variables libres: x_3. Se verifica sustituyendo en las ecuaciones originales. Es recta.
+$`\begin{bmatrix}1 & -2 & 4 & 1 \\ 2 & 3 & -1 & 2 \\ 3 & 1 & 3 & 3\end{bmatrix}`$
+
+F₂ → F₂ − 2F₁; F₃ → F₃ − 3F₁:
+
+$`\begin{bmatrix}1 & -2 & 4 & 1 \\ 0 & 7 & -9 & 0 \\ 0 & 7 & -9 & 0\end{bmatrix}`$
+
+F₃ → F₃ − F₂:
+
+$`\begin{bmatrix}1 & -2 & 4 & 1 \\ 0 & 7 & -9 & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
+
+F₁ → 7F₁ + 2F₂:
+
+$`\begin{bmatrix}7 & 0 & 10 & 7 \\ 0 & 7 & -9 & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
+
+F₁ → F₁/7; F₂ → F₂/7:
+
+$`\begin{bmatrix}1 & 0 & \frac{10}{7} & 1 \\ 0 & 1 & - \frac{9}{7} & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
+
+**Sistema compatible indeterminado (SCI): tiene infinitas soluciones.**
+
+$`x = 1 - \frac{10 z}{7};`$ $`y = \frac{9 z}{7},`$ con $`z`$ libre.
+
+Hay una sola variable libre: **el conjunto solución es una recta**.
 
 </details>
 
@@ -44,12 +98,14 @@ Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( 1 - \fra
 
 ### Ejercicio 3
 
-Si F₁−F₂=F₃, decidir compatibilidad de Ax=(3,2,−1)ᵀ e inversibilidad.
+Sea $`A`$ una matriz de $`3\times 3`$ en la que la fila 1 menos la fila 2 da la fila 3. **a)** Demostrá que $`Ax = \begin{bmatrix}3 \\ 2 \\ -1\end{bmatrix}`$ no tiene solución. **b)** ¿Es inversible $`A`$?
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-3−2=1≠−1, SI. Filas LD, det A=0, no invertible.
+**a)** Si a la primera ecuación le restamos la segunda, el lado izquierdo es igual al de la tercera. Entonces tendría que ser $`3-2=-1.`$ Es falso, así que **no hay solución**.
+
+**b)** **No es inversible:** una fila es combinación de las otras, y entonces el determinante es 0.
 
 </details>
 
@@ -57,12 +113,16 @@ Si F₁−F₂=F₃, decidir compatibilidad de Ax=(3,2,−1)ᵀ e inversibilidad
 
 ### Ejercicio 4
 
-Resolver 6x≡3 (mód 21).
+Resolvé $`6x\equiv 3`$ (mód 21) y expresá las soluciones módulo 21.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-mcd=3. Reducimos a 2x≡1 (mód 7); x≡4 (mód 7). Módulo 21: **4,11,18**.
+El máximo común divisor de 6 y 21 es 3, y 3 divide a 3: hay 3 soluciones módulo 21.
+
+Dividimos todo por 3: $`2x\equiv 1`$ (mód 7). Multiplicamos por 4, porque $`2\cdot 4=8\equiv 1`$ (mód 7): $`x\equiv 4`$ (mód 7).
+
+**Soluciones: 4, 11 y 18** (mód 21).
 
 </details>
 
@@ -70,15 +130,17 @@ mcd=3. Reducimos a 2x≡1 (mód 7); x≡4 (mód 7). Módulo 21: **4,11,18**.
 
 ### Ejercicio 5
 
-Probar por inducción $`\sum_{k=0}^n(3+5k)=\frac{(n+1)(6+5n)}2`$.
+Probá por inducción que $`\sum_{k=0}^{n}(3+5k)=\frac{(n+1)(6+5n)}{2}`$ para todo $`n`$ natural.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-**Base:** n=0: 3=3. **Paso inductivo:** suponemos la identidad para n y sumamos $`3+5(n+1)`$. Entonces
+**Base.** Con $`n=0`$: a la izquierda queda $`3`$ y a la derecha $`\frac{1\cdot 6}{2}=3.`$
 
-$`\frac{(n+1)(6+5n)+2(8+5n)}2=\frac{(n+2)(11+5n)}2`$.
+**Paso inductivo.** Suponemos que vale para $`n.`$ Para $`n+1`$ se suma un término más, $`3+5(n+1)=8+5n`$:
 
-Como 11+5n=6+5(n+1), obtenemos la identidad para n+1. Por inducción, vale para todo n natural.
+$`\frac{(n+1)(6+5n)}{2}+8+5n`$ $`=\frac{5n^2+21n+22}{2}`$ $`=\frac{(n+2)(5n+11)}{2}`$
+
+Eso es la fórmula con $`n+1`$ en lugar de $`n,`$ porque $`6+5(n+1)=5n+11.`$ **Vale para todo n.**
 
 </details>

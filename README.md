@@ -1,8 +1,8 @@
 # Álgebra Lineal · ejercicios resueltos
 
-Resolución de ejercicios de Álgebra Lineal para Informática — UNAHUR. Desarrollo matemático, demostraciones, sistemas de ecuaciones, espacios vectoriales y aplicaciones computacionales con Python.
+Los 134 ejercicios de la guía 2026 de Álgebra Lineal de la Universidad Nacional de Hurlingham (UNAHUR), más diez modelos de parciales y finales, resueltos paso a paso. Es una materia de la Tecnicatura Universitaria en Inteligencia Artificial.
 
-Soluciones para la Tecnicatura Universitaria en Inteligencia Artificial de la Universidad Nacional de Hurlingham. Cada ejercicio conserva la numeración de referencia y tiene una consigna reformulada y una solución desplegable para intentar resolverlo primero. Las resoluciones incluyen resultados exactos, métodos y justificaciones.
+Cada solución está plegada, para que intentes el ejercicio antes de verla.
 
 > **Material de un estudiante, no oficial.** Elaborado con asistencia de IA. No reemplaza las clases ni las guías de la cátedra y puede contener errores. No se redistribuyen los PDFs originales de los docentes.
 
@@ -32,22 +32,19 @@ Soluciones para la Tecnicatura Universitaria en Inteligencia Artificial de la Un
 | 2026 | Segundo parcial · 1C | [Ver](parciales/2026-segundo-parcial/README.md) · [PDF](parciales/2026-segundo-parcial/2026-segundo-parcial.pdf) |
 | 2026 | Integrador · 1C | [Ver](finales/2026-1c/README.md) · [PDF](finales/2026-1c/2026-1c.pdf) |
 
-Los modelos de Matemática II de 2023 incluyen también congruencias e inducción. Algunos modelos históricos incluyen transformaciones lineales, aunque la guía 2026 llega hasta diagonalización.
+Los modelos de Matemática II de 2023 incluyen también congruencias e inducción, y el segundo parcial de 2024, una transformación lineal. Esos temas no están en la guía 2026.
 
 ## Cómo usarlo
 
-1. Intentá resolver el ejercicio sin desplegar la respuesta.
-2. Identificá qué propiedad o método te permite avanzar.
-3. Compará con la solución. Verificá por sustitución o por un cálculo independiente.
-4. Repetí la resolución sin ayuda.
+1. Leé «Lo que hay que saber» al principio de cada unidad.
+2. Intentá resolver el ejercicio sin abrir la solución.
+3. Compará paso por paso. En los sistemas, cada matriz tiene escrita arriba la operación que la produjo.
 
-## Fuentes y alcance
+## De dónde sale
 
-Numeración de las seis secciones de la *Guía de problemas de Álgebra Lineal*, Tecnicatura Universitaria en IA, UNAHUR (2026), y diez modelos históricos de evaluación compartidos durante la preparación. La numeración sigue la guía, no el cronograma de clases.
+La numeración es la de la *Guía de problemas de Álgebra Lineal* (UNAHUR, 2026). Las consignas están reformuladas y no se incluyen los documentos de la cátedra.
 
-Cada PDF se compone mediante XeLaTeX y tiene su correspondiente fuente `.tex` en la misma carpeta.
-
-Los cálculos matriciales se generan y verifican con operaciones exactas mediante SymPy; las explicaciones teóricas y las reformulaciones requieren revisión humana. Los scripts reproducibles están en [herramientas](herramientas).
+Las cuentas con matrices se hacen y se comprueban con números exactos en Python (SymPy). Los programas y la forma de regenerar las páginas están en [herramientas](herramientas).
 
 ## ¿Encontraste un error?
 

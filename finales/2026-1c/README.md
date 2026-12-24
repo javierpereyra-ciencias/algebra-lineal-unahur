@@ -1,21 +1,28 @@
-# Final integrador · 1C 2026
+# Final integrador · Primer cuatrimestre de 2026
 
 [← Volver al índice](../../README.md) · [Descargar en PDF](2026-1c.pdf)
 
-Modelo histórico UNAHUR. Fuente de referencia: Integrador 1C 2026, Álgebra Lineal 1401.. Consignas abreviadas/reformuladas; no se adjunta el original.
+Modelo tomado en la UNAHUR (Álgebra Lineal, primer cuatrimestre de 2026). No se incluye el examen original.
 
-> Material de estudio no oficial, elaborado con asistencia de IA. Las consignas se reformulan.
+> Material de un estudiante, no oficial, elaborado con asistencia de IA. Las consignas están reformuladas. Puede tener errores.
 
 ---
 
 ### Ejercicio 1
 
-Plano por (1,1,1),(3,−2,1),(−1,−6,−3) y recta (3,−2,1)+λ(−6,4,−2). ¿Son subespacios? Hallar el plano y la intersección.
+El plano $`\pi`$ pasa por $`(1,1,1),`$ $`(3,-2,1)`$ y $`(-1,-6,-3).`$ La recta $`L`$ es $`X=(3,-2,1)+t(-6,4,-2).`$ **a)** ¿Son subespacios de $`\mathbb{R}^3`$? **b)** Hallá la intersección.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-Normal=(Q−P)×(R−P)=(12, 8, -20). Normal (12, 8, -20), ecuación 12*x + 8*y - 20*z=0. Vectorial: (1, 1, 1)+u(-2/3, 1, 0)+v(5/3, 0, 1). El origen sí pertenece al plano. La recta contiene el origen porque λ=1/2 da (0,0,0) en las tres coordenadas. El parámetro se cancela: la recta está contenida en el plano.
+**Ecuación del plano.** Dos vectores del plano son $`(2,\ -3,\ 0)`$ y $`(-2,\ -7,\ -4).`$ Su producto vectorial es $`(12,\ 8,\ -20).`$ Ecuación: $`3 x + 2 y - 5 z = 0.`$ Vectorial: $`(x,y,z)`$ $`= (1,\ 1,\ 1) + s\,(2,\ -3,\ 0) + t\,(5,\ 0,\ 3).`$
+
+**a)** Una recta o un plano son subespacios cuando pasan por el origen.
+
+- El plano: al reemplazar $`(0,0,0)`$ la ecuación se cumple. **Es subespacio.** 
+- La recta: con $`t=\frac{1}{2}`$ da $`(3-3,\ -2+2,\ 1-1)=(0,0,0).`$ **Es subespacio.**
+
+**b)** Al reemplazar la recta en el plano, el parámetro se cancela y queda $`0 = 0,`$ que siempre se cumple: **la recta está contenida en el plano**.
 
 </details>
 
@@ -23,12 +30,16 @@ Normal=(Q−P)×(R−P)=(12, 8, -20). Normal (12, 8, -20), ecuación 12*x + 8*y 
 
 ### Ejercicio 2
 
-Probar LD de v₁=(1,2,3,4), v₂=(0,1,0,−1), v₃=(1,3,3,3), expresar cada uno por los otros dos y dar una base.
+**a)** Mostrá que $`v_1=(1,2,3,4),`$ $`v_2=(0,1,0,-1)`$ y $`v_3=(1,3,3,3)`$ son linealmente dependientes. **b)** Escribí cada uno como combinación de los otros dos. **c)** Hallá una base del subespacio que generan.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-v₃=v₁+v₂, v₁=v₃−v₂, v₂=v₃−v₁. Los dos primeros son LI porque no son proporcionales; sirven como base. Dimensión 2.
+**a)** $`v_1+v_2=(1,3,3,3)=v_3,`$ entonces $`v_1+v_2-v_3=0`$ con coeficientes que no son todos cero. **Son dependientes.**
+
+**b)** $`v_3=v_1+v_2;`$ $`v_1=v_3-v_2;`$ $`v_2=v_3-v_1.`$
+
+**c)** $`v_3`$ sobra, y $`v_1`$ y $`v_2`$ no son proporcionales. **Base: {(1, 2, 3, 4), (0, 1, 0, −1)}. Dimensión 2.**
 
 </details>
 
@@ -36,18 +47,40 @@ v₃=v₁+v₂, v₁=v₃−v₂, v₂=v₃−v₁. Los dos primeros son LI porq
 
 ### Ejercicio 3
 
-(3,1,−1) resuelve αx+y+z=3; 2x+βy+2z=6; x−y+γz=1. Hallar parámetros, determinante y conjunto solución.
+$`(3,1,-1)`$ es solución del sistema $`\alpha x+y+z=3;`$ $`2x+\beta y+2z=6;`$ $`x-y+\gamma z=1.`$ **a)** Hallá $`\alpha,`$ $`\beta`$ y $`\gamma.`$ **b)** Calculá el determinante de la matriz de coeficientes. **c)** Hallá todas las soluciones y mostrá tres.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-Sustituimos: 3α=3, 4+β=6, 2−γ=1 ⇒ α=1, β=2, γ=1. det A=0 (F₂=2F₁). **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
+**a)** Reemplazamos la solución en cada ecuación:
 
-$`\begin{bmatrix}1 & 1 & 1 & 3 \\ 2 & 2 & 2 & 6 \\ 1 & -1 & 1 & 1\end{bmatrix}`$ → $`\begin{bmatrix}1 & 0 & 1 & 2 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}`$.
+- $`3\alpha+1-1=3,`$ entonces $`\alpha=1.`$
+- $`6+\beta-2=6,`$ entonces $`\beta=2.`$
+- $`3-1-\gamma=1,`$ entonces $`\gamma=1.`$
 
-Operaciones: F2 ← F2 − (2)F1; F3 ← F3 − (1)F1; F2 ↔ F3; F2 ← F2/(-2); F1 ← F1 − (1)F2.
+**b)** La segunda fila, $`(2,2,2),`$ es el doble de la primera. **El determinante es 0.**
 
-Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( 2 - x_{3}, \  1, \  x_{3}\right)`$. Variables libres: x_3. Se verifica sustituyendo en las ecuaciones originales. Tres soluciones: (3,1,−1), (2,1,0), (1,1,1).
+**c)** Escribimos la matriz ampliada y reducimos por filas:
+
+$`\begin{bmatrix}1 & 1 & 1 & 3 \\ 2 & 2 & 2 & 6 \\ 1 & -1 & 1 & 1\end{bmatrix}`$
+
+F₂ → F₂ − 2F₁; F₃ → F₃ − F₁:
+
+$`\begin{bmatrix}1 & 1 & 1 & 3 \\ 0 & 0 & 0 & 0 \\ 0 & -2 & 0 & -2\end{bmatrix}`$
+
+F₂ ↔ F₃; F₂ → F₂/(−2):
+
+$`\begin{bmatrix}1 & 1 & 1 & 3 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
+
+F₁ → F₁ − F₂:
+
+$`\begin{bmatrix}1 & 0 & 1 & 2 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
+
+**Sistema compatible indeterminado (SCI): tiene infinitas soluciones.**
+
+$`x = 2 - z;`$ $`y = 1,`$ con $`z`$ libre.
+
+Tres soluciones: **(3, 1, −1)**, **(2, 1, 0)** y **(1, 1, 1)**.
 
 </details>
 
@@ -55,11 +88,31 @@ Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( 2 - x_{3
 
 ### Ejercicio 4
 
-Con A=$`\begin{bmatrix}1 & 2 \\ 3 & 4\end{bmatrix}`$, estudiar S={B∈M₂₂: AB=BA}: tres ejemplos evidentes, prueba de subespacio, forma general y tres ejemplos adicionales.
+Sea $`A = \begin{bmatrix}1 & 2 \\ 3 & 4\end{bmatrix}`$ y sea $`S`$ el conjunto de las matrices $`B`$ de $`2\times 2`$ tales que $`AB=BA.`$
+
+**a)** Mostrá tres elementos de $`S.`$
+
+**b)** Probá que $`S`$ es un subespacio.
+
+**c)** Hallá la forma general de las matrices de $`S`$ y mostrá otros tres elementos.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-a) 0, I, A conmutan con A. b) Si AB=BA y AC=CA, A(rB+sC)=rBA+sCA=(rB+sC)A: cerrado; contiene 0. c) AB−BA=$`\begin{bmatrix}- 3 y + 2 z & 2 w - 2 x - 3 y \\ - 3 w + 3 x + 3 z & 3 y - 2 z\end{bmatrix}`$=0. Igualando entradas: 2z−3y=0, 2w−2x−3y=0 (las restantes son redundantes). Entonces z=3y/2, w=x+3y/2. B=$`\begin{bmatrix}x & y \\ \frac{3 y}{2} & x + \frac{3 y}{2}\end{bmatrix}`$. Ejemplos: B=2I, B=A+I, B=2A. Se verifica que conmutan por distributividad.
+**a)** La matriz nula, la identidad y la propia $`A`$ conmutan con $`A.`$
+
+**b)** La nula está en $`S.`$ Si $`AB=BA`$ y $`AC=CA,`$ entonces $`A(B+C)`$ $`=AB+AC`$ $`=BA+CA`$ $`=(B+C)A.`$ Y si $`r`$ es un número, $`A(rB)=r(AB)=r(BA)=(rB)A.`$ La suma y los múltiplos quedan en $`S`$: **es un subespacio**.
+
+**c)** Escribimos $`B = \begin{bmatrix}x & y \\ z & w\end{bmatrix}`$ y calculamos:
+
+$`AB - BA`$ $`= \begin{bmatrix}- 3 y + 2 z & 2 w - 2 x - 3 y \\ - 3 w + 3 x + 3 z & 3 y - 2 z\end{bmatrix}`$
+
+Igualamos a cero. De la primera entrada, $`z=\frac{3}{2}y.`$ De la segunda, $`w=x+\frac{3}{2}y.`$ Con eso las otras dos también se anulan. **Forma general:**
+
+$`B = \begin{bmatrix}x & y \\ \frac{3 y}{2} & x + \frac{3 y}{2}\end{bmatrix},`$ con $`x`$ e $`y`$ libres.
+
+Por ejemplo, con $`(x,y)`$ igual a $`(2,0),`$ $`(0,2)`$ y $`(1,-2)`$:
+
+$`\begin{bmatrix}2 & 0 \\ 0 & 2\end{bmatrix},`$ $`\begin{bmatrix}0 & 2 \\ 3 & 3\end{bmatrix},`$ $`\begin{bmatrix}1 & -2 \\ -3 & -2\end{bmatrix}.`$
 
 </details>

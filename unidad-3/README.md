@@ -2,49 +2,84 @@
 
 [← Volver al índice](../README.md) · [Descargar en PDF](unidad-3.pdf)
 
-Guía 2026, ejercicios 3.1–3.10.
+Ejercicios 3.1 a 3.10 de la guía 2026. Intentá resolver cada uno antes de abrir la solución.
 
-> Material de estudio no oficial, elaborado con asistencia de IA. Las consignas se reformulan.
+> Material de un estudiante, no oficial, elaborado con asistencia de IA. Las consignas están reformuladas. Puede tener errores.
 
 ---
 
 ## Lo que hay que saber
 
-det(AB)=det A·det B; det(Aᵀ)=det A; det(cA)=cⁿdet A; det(A⁻¹)=1/det A; A invertible ⇔ det A≠0. Cambiar dos filas invierte signo y sumar un múltiplo de otra fila conserva el determinante.
+El determinante es un número que se calcula para matrices cuadradas. En $`2\times 2`$ es $`ad-bc.`$ En tamaños mayores se puede **desarrollar por una fila**: cada elemento se multiplica por su menor (el determinante que queda al tapar su fila y su columna), con signos alternados.
 
----
+Para matrices de $`n\times n`$:
+
+- $`\det(AB)=\det A\cdot\det B`$ y $`\det(A^T)=\det A.`$
+- $`\det(cA)=c^n\det A`$: el número sale una vez **por cada fila**.
+- $`\det(A^{-1})=\frac{1}{\det A}.`$
+- $`A`$ tiene inversa si y solo si $`\det A\neq 0.`$
+- Intercambiar dos filas cambia el signo; multiplicar una fila por $`c`$ multiplica el determinante por $`c;`$ sumarle a una fila un múltiplo de otra **no lo cambia**.
+
+**Error típico:** $`\det(A+B)`$ no es $`\det A+\det B.`$
 
 ## Problemas básicos
 
-
-
----
-
 ### Ejercicio 3.1
 
-Calcular los seis determinantes mediante expansión y propiedades.
+Calculá el determinante de cada matriz.
 
-- **1.** $`\begin{bmatrix}3 & -1 \\ 2 & 5\end{bmatrix}`$
-- **2.** $`\begin{bmatrix}0 & 4 \\ -3 & 2\end{bmatrix}`$
-- **3.** $`\begin{bmatrix}2 & 1 & 2 \\ 0 & 3 & -1 \\ 4 & 1 & 1\end{bmatrix}`$
-- **4.** $`\begin{bmatrix}2 & 4 & 3 \\ -1 & 3 & 1 \\ 4 & 1 & 2\end{bmatrix}`$
-- **5.** $`\begin{bmatrix}1 & 1 & -2 & 4 \\ 0 & 1 & 1 & 3 \\ 2 & 2 & -4 & 8 \\ 3 & 4 & 2 & -1\end{bmatrix}`$
-- **6.** $`\begin{bmatrix}-1 & 1 & 2 & 1 \\ 0 & 3 & 2 & -1 \\ 1 & 4 & 2 & 1 \\ 3 & 1 & 3 & 2\end{bmatrix}`$
+**a)** $`\begin{bmatrix}3 & -1 \\ 2 & 5\end{bmatrix}`$
+
+**b)** $`\begin{bmatrix}0 & 4 \\ -3 & 2\end{bmatrix}`$
+
+**c)** $`\begin{bmatrix}2 & 1 & 2 \\ 0 & 3 & -1 \\ 4 & 1 & 1\end{bmatrix}`$
+
+**d)** $`\begin{bmatrix}2 & 4 & 3 \\ -1 & 3 & 1 \\ 4 & 1 & 2\end{bmatrix}`$
+
+**e)** $`\begin{bmatrix}1 & 1 & -2 & 4 \\ 0 & 1 & 1 & 3 \\ 2 & 2 & -4 & 8 \\ 3 & 4 & 2 & -1\end{bmatrix}`$
+
+**f)** $`\begin{bmatrix}-1 & 1 & 2 & 1 \\ 0 & 3 & 2 & -1 \\ 1 & 4 & 2 & 1 \\ 3 & 1 & 3 & 2\end{bmatrix}`$
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-**a.** $`\begin{bmatrix}3 & -1 \\ 2 & 5\end{bmatrix}`$ → Desarrollo por la primera fila: (3)·(1)·(5) + (-1)·(-1)·(2) = **17**.
+**a)** $`3 \cdot 5 - (-1) \cdot 2 = 17.`$
 
-**b.** $`\begin{bmatrix}0 & 4 \\ -3 & 2\end{bmatrix}`$ → Desarrollo por la primera fila: (0)·(1)·(2) + (4)·(-1)·(-3) = **12**.
+**b)** $`0 \cdot 2 - 4 \cdot (-3) = 12.`$
 
-**c.** $`\begin{bmatrix}2 & 1 & 2 \\ 0 & 3 & -1 \\ 4 & 1 & 1\end{bmatrix}`$ → Desarrollo por la primera fila: (2)·(1)·(4) + (1)·(-1)·(4) + (2)·(1)·(-12) = **-20**.
+**c)** Desarrollamos por la primera fila, con signos alternados +, −, +. Los menores son:
 
-**d.** $`\begin{bmatrix}2 & 4 & 3 \\ -1 & 3 & 1 \\ 4 & 1 & 2\end{bmatrix}`$ → Desarrollo por la primera fila: (2)·(1)·(5) + (4)·(-1)·(-6) + (3)·(1)·(-13) = **-5**.
+$`M_{11} = \begin{vmatrix}3 & -1 \\ 1 & 1\end{vmatrix} = 4`$
 
-**e.** $`\begin{bmatrix}1 & 1 & -2 & 4 \\ 0 & 1 & 1 & 3 \\ 2 & 2 & -4 & 8 \\ 3 & 4 & 2 & -1\end{bmatrix}`$ → Desarrollo por la primera fila: (1)·(1)·(82) + (1)·(-1)·(74) + (-2)·(1)·(32) + (4)·(-1)·(-14) = **0**.
+$`M_{12} = \begin{vmatrix}0 & -1 \\ 4 & 1\end{vmatrix} = 4`$
 
-**f.** $`\begin{bmatrix}-1 & 1 & 2 & 1 \\ 0 & 3 & 2 & -1 \\ 1 & 4 & 2 & 1 \\ 3 & 1 & 3 & 2\end{bmatrix}`$ → Desarrollo por la primera fila: (-1)·(1)·(-21) + (1)·(-1)·(5) + (2)·(1)·(14) + (1)·(-1)·(-13) = **57**.
+$`M_{13} = \begin{vmatrix}0 & 3 \\ 4 & 1\end{vmatrix} = -12`$
+
+Entonces el determinante es $`2 \cdot 4 - 4 + 2 \cdot (-12) = -20.`$
+
+**d)** Desarrollamos por la primera fila, con signos alternados +, −, +. Los menores son:
+
+$`M_{11} = \begin{vmatrix}3 & 1 \\ 1 & 2\end{vmatrix} = 5`$
+
+$`M_{12} = \begin{vmatrix}-1 & 1 \\ 4 & 2\end{vmatrix} = -6`$
+
+$`M_{13} = \begin{vmatrix}-1 & 3 \\ 4 & 1\end{vmatrix} = -13`$
+
+Entonces el determinante es $`2 \cdot 5 - 4 \cdot (-6) + 3 \cdot (-13) = -5.`$
+
+**e)** La tercera fila es el doble de la primera, así que con F₃ → F₃ − 2F₁ aparece una fila de ceros. Entonces **el determinante es 0**, sin hacer más cuentas.
+
+**f)** Desarrollamos por la primera fila, con signos alternados +, −, +, −. Los menores son:
+
+$`M_{11}`$ $`= \begin{vmatrix}3 & 2 & -1 \\ 4 & 2 & 1 \\ 1 & 3 & 2\end{vmatrix}`$ $`= -21`$
+
+$`M_{12}`$ $`= \begin{vmatrix}0 & 2 & -1 \\ 1 & 2 & 1 \\ 3 & 3 & 2\end{vmatrix}`$ $`= 5`$
+
+$`M_{13}`$ $`= \begin{vmatrix}0 & 3 & -1 \\ 1 & 4 & 1 \\ 3 & 1 & 2\end{vmatrix}`$ $`= 14`$
+
+$`M_{14}`$ $`= \begin{vmatrix}0 & 3 & 2 \\ 1 & 4 & 2 \\ 3 & 1 & 3\end{vmatrix}`$ $`= -13`$
+
+Entonces el determinante es $`-(-21) - 5 + 2 \cdot 14 - (-13) = 57.`$
 
 </details>
 
@@ -52,14 +87,26 @@ Calcular los seis determinantes mediante expansión y propiedades.
 
 ### Ejercicio 3.2
 
-Matrices de orden 3, det A=2 y det B=4: calcular cuatro determinantes.
+$`A`$ y $`B`$ son matrices de $`3\times 3`$ con $`\det A=2`$ y $`\det B=4.`$ Calculá usando propiedades:
 
-a) det(3B⁻¹); b) det(−2AᵀB); c) det((3Bᵀ)⁻¹); d) det(B⁻¹(Aᵀ)⁻¹).
+**a)** $`\det(3B^{-1})`$
+
+**b)** $`\det(-2A^TB)`$
+
+**c)** $`\det\left((3B^T)^{-1}\right)`$
+
+**d)** $`\det\left(B^{-1}(A^T)^{-1}\right)`$
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-a) det(3B⁻¹)=27/4. b) det(−2AᵀB)=−8·2·4=−64. c) det((3Bᵀ)⁻¹)=1/(27·4)=1/108. d) det(B⁻¹(Aᵀ)⁻¹)=1/(4·2)=1/8.
+**a)** $`3^3\cdot\frac{1}{\det B}=\frac{27}{4}`$
+
+**b)** $`(-2)^3\cdot\det A\cdot\det B=-8\cdot 2\cdot 4=-64`$
+
+**c)** $`\frac{1}{\det(3B^T)}=\frac{1}{3^3\cdot 4}=\frac{1}{108}`$
+
+**d)** $`\frac{1}{\det B}\cdot\frac{1}{\det A}=\frac{1}{4\cdot 2}=\frac{1}{8}`$
 
 </details>
 
@@ -67,12 +114,18 @@ a) det(3B⁻¹)=27/4. b) det(−2AᵀB)=−8·2·4=−64. c) det((3Bᵀ)⁻¹)=1
 
 ### Ejercicio 3.3
 
-Hallar α si det(AB)=−96 con A=$`\begin{bmatrix}1 & -1 & 2 \\ 3 & 1 & 4 \\ 0 & -2 & 5\end{bmatrix}`$ y B=$`\begin{bmatrix}2 & -2 & 3 \\ a & -1 & 4 \\ 2 & a & -2\end{bmatrix}`$.
+Hallá $`\alpha`$ para que $`\det(AB)=-96,`$ con $`A = \begin{bmatrix}1 & -1 & 2 \\ 3 & 1 & 4 \\ 0 & -2 & 5\end{bmatrix}`$ y $`B = \begin{bmatrix}2 & -2 & 3 \\ \alpha & -1 & 4 \\ 2 & \alpha & -2\end{bmatrix}.`$
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-det A=16, det B=$`3 a^{2} - 12 a - 6`$. Resolver det A·det B=−96: [0, 4].
+No hace falta multiplicar las matrices, porque $`\det(AB)=\det A\cdot\det B.`$
+
+Calculamos $`\det A=16`$ y $`\det B=3\alpha^2-12\alpha-6.`$ Entonces:
+
+$`16(3\alpha^2-12\alpha-6)=-96`$
+
+Dividimos por 16: $`3\alpha^2-12\alpha-6=-6,`$ o sea $`3\alpha(\alpha-4)=0.`$ **α = 0 o α = 4.**
 
 </details>
 
@@ -80,12 +133,16 @@ det A=16, det B=$`3 a^{2} - 12 a - 6`$. Resolver det A·det B=−96: [0, 4].
 
 ### Ejercicio 3.4
 
-Hallar α si det(A+B)=0, A=$`\begin{bmatrix}- a & 2 \\ 2 a & 5\end{bmatrix}`$, B=$`\begin{bmatrix}-1 & a \\ 0 & -2\end{bmatrix}`$.
+Hallá $`\alpha`$ para que $`\det(A+B)=0,`$ con $`A = \begin{bmatrix}- \alpha & 2 \\ 2 \alpha & 5\end{bmatrix}`$ y $`B = \begin{bmatrix}-1 & \alpha \\ 0 & -2\end{bmatrix}.`$
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-A+B=$`\begin{bmatrix}- a - 1 & a + 2 \\ 2 a & 3\end{bmatrix}`$, det=$`- \left(a + 3\right) \left(2 a + 1\right)`$. La ecuación tiene soluciones reales: [-3, -1/2]. Si la lista es vacía, el discriminante es negativo; no existe α real.
+El determinante de una suma no se puede separar, así que primero sumamos: $`A+B = \begin{bmatrix}-\alpha-1 & \alpha+2 \\ 2\alpha & 3\end{bmatrix}.`$
+
+$`3(-\alpha-1)-2\alpha(\alpha+2)`$ $`=-2\alpha^2-7\alpha-3`$ $`=0`$
+
+La ecuación $`2\alpha^2+7\alpha+3=0`$ tiene soluciones $`\alpha=\frac{-7\pm\sqrt{25}}{4}.`$ **α = −3 o α = −1/2.**
 
 </details>
 
@@ -93,12 +150,16 @@ A+B=$`\begin{bmatrix}- a - 1 & a + 2 \\ 2 a & 3\end{bmatrix}`$, det=$`- \left(a 
 
 ### Ejercicio 3.5
 
-A=$`\begin{bmatrix}1 & 2 & 3 \\ 0 & -1 & 0 \\ 2 & 3 & 4\end{bmatrix}`$, det B=4; si det(A⁻¹·2B·Cᵀ)=−48, hallar det C.
+Calculá $`\det C`$ sabiendo que $`A = \begin{bmatrix}1 & 2 & 3 \\ 0 & -1 & 0 \\ 2 & 3 & 4\end{bmatrix},`$ que $`B`$ y $`C`$ son de $`3\times 3,`$ que $`\det B=4`$ y que $`\det(A^{-1}\,2BC^T)=-48.`$
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-det A=2. Por propiedades −48=(1/2)·2³·4·det C. Entonces det C=-3.
+Desarrollando por la segunda fila, $`\det A=-1\cdot(1\cdot 4-3\cdot 2)=2.`$
+
+Por propiedades: $`\det(A^{-1}\,2BC^T)=\frac{1}{2}\cdot 2^3\cdot 4\cdot\det C`$ $`=16\det C.`$
+
+Igualamos: $`16\det C=-48.`$ **det C = −3.**
 
 </details>
 
@@ -106,20 +167,24 @@ det A=2. Por propiedades −48=(1/2)·2³·4·det C. Entonces det C=-3.
 
 ## Problemas avanzados
 
-
-
----
-
 ### Ejercicio 3.6
 
-A de orden 3 tiene det A=−10. Evaluar los tres reordenamientos de filas/columnas de la guía.
+Si $`\begin{vmatrix}a & b & c \\ d & e & f \\ g & h & i\end{vmatrix} = -10,`$ calculá usando propiedades:
 
-Para A con filas r₁,r₂,r₃: a) transponer y duplicar la primera columna; b) filas (r₃,r₁,2r₁+r₂); c) filas (r₂,r₁,−2r₃+r₁).
+**a)** $`\begin{vmatrix}2a & d & g \\ 2b & e & h \\ 2c & f & i\end{vmatrix}`$
+
+**b)** $`\begin{vmatrix}g & h & i \\ a & b & c \\ 2a+d & 2b+e & 2c+f\end{vmatrix}`$
+
+**c)** $`\begin{vmatrix}d & e & f \\ a & b & c \\ -2g+a & -2h+b & -2i+c\end{vmatrix}`$
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-a) Transponer A y multiplicar primera columna por 2: −20. b) Orden original de filas (1,2,3) pasa a (3,1,2), permutación par; después F₃←F₃+2F₂: −10. c) Intercambiar las dos primeras filas invierte el signo y multiplicar tercera por −2 da 10·(−2)=−20; sumar la segunda a la tercera no cambia el resultado.
+**a)** Es la traspuesta (no cambia el determinante) con la primera columna multiplicada por 2: $`2\cdot(-10)`$ = **−20**.
+
+**b)** A la tercera fila le sacamos el doble de la segunda, que no cambia el valor, y quedan las filas 3, 1, 2 de la original. Para ordenarlas hacen falta dos intercambios, así que el signo no cambia: **−10**.
+
+**c)** A la tercera fila le restamos la segunda, que no cambia el valor, y queda $`-2`$ por la fila 3. Las otras dos están intercambiadas, lo que cambia el signo: $`(-1)\cdot(-2)\cdot(-10)`$ = **−20**.
 
 </details>
 
@@ -127,14 +192,52 @@ a) Transponer A y multiplicar primera columna por 2: −20. b) Orden original de
 
 ### Ejercicio 3.7
 
-Justificar V/F de las propiedades propuestas.
+Decidí si cada afirmación es verdadera o falsa. Las matrices son de $`n\times n`$ y $`|A|`$ es el determinante de $`A.`$
 
-a) det(A+B)=det A+det B; b) invertible ⇒ det A=0; c) producto de invertibles invertible; d) det(AAᵀ)=(det A)²; e) det A=1/det(A⁻¹); f) determinantes iguales ⇒ matrices iguales; g) suma de invertibles invertible; h) αA invertible para todo α; i) det A·det B=1 ⇒ B=A⁻¹; j) det A·det B=1 ⇒ ambas invertibles.
+**a)** $`|A+B|=|A|+|B|`$
+
+**b)** Si $`A`$ es inversible, entonces $`|A|=0.`$
+
+**c)** Si $`A`$ y $`B`$ son inversibles, entonces $`AB`$ también.
+
+**d)** $`|AA^T|=|A|^2`$
+
+**e)** $`|A|=\frac{1}{|A^{-1}|},`$ si $`A`$ es inversible.
+
+**f)** Si $`|A|=|B|,`$ entonces $`A=B.`$
+
+**g)** Si $`A`$ y $`B`$ son inversibles, entonces $`A+B`$ también.
+
+**h)** Si $`A`$ es inversible, entonces $`\alpha A`$ también, para todo $`\alpha`$ real.
+
+**i)** Si $`|A||B|=1,`$ entonces $`B`$ es la inversa de $`A.`$
+
+**j)** Si $`|A||B|=1,`$ entonces $`A`$ y $`B`$ son inversibles.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-a) F: A=B=I₂, det(2I₂)=4≠2. b) F: invertible exige det≠0. c) V: (AB)⁻¹=B⁻¹A⁻¹. d) V: det(AAᵀ)=(det A)². e) V: det(A⁻¹)=1/det(A), así que 1/det(A⁻¹)=det(A) (para A invertible). f) F: I₂ y diag(2,1/2) tienen det 1. g) F: I y −I suman cero. h) F: α=0. i) F: A=I, B=diag(2,1/2). j) V: producto 1 implica ambos determinantes no nulos.
+Para mostrar que una afirmación es falsa alcanza un contraejemplo; acá son de $`2\times 2.`$
+
+**a)** **Falsa.** Con $`A=B=I`$: $`|2I|=4,`$ pero $`|I|+|I|=2.`$
+
+**b)** **Falsa.** Es al revés: es inversible cuando $`|A|\neq 0.`$
+
+**c)** **Verdadera.** $`|AB|=|A||B|`$ es producto de dos números no nulos. Además, $`(AB)^{-1}=B^{-1}A^{-1}.`$
+
+**d)** **Verdadera.** $`|AA^T|=|A||A^T|=|A||A|.`$
+
+**e)** **Verdadera.** Sale de $`|A||A^{-1}|=|I|=1.`$
+
+**f)** **Falsa.** La identidad y $`\begin{bmatrix}2 & 0 \\ 0 & \frac{1}{2}\end{bmatrix}`$ tienen determinante 1 y son distintas.
+
+**g)** **Falsa.** $`I`$ y $`-I`$ son inversibles, pero su suma es la matriz nula.
+
+**h)** **Falsa.** Con $`\alpha=0`$ queda la matriz nula.
+
+**i)** **Falsa.** Con $`A=I`$ y $`B=`$ $`\begin{bmatrix}2 & 0 \\ 0 & \frac{1}{2}\end{bmatrix}`$ el producto de determinantes es 1, pero $`AB`$ no es la identidad.
+
+**j)** **Verdadera.** Si el producto es 1, ninguno de los dos determinantes puede ser cero.
 
 </details>
 
@@ -142,12 +245,14 @@ a) F: A=B=I₂, det(2I₂)=4≠2. b) F: invertible exige det≠0. c) V: (AB)⁻�
 
 ### Ejercicio 3.8
 
-Cuándo es singular la matriz $`\begin{bmatrix}- a & a - 1 & a + 1 \\ 1 & 2 & 3 \\ 2 - a & a + 3 & a + 7\end{bmatrix}`$?
+¿Para qué valores de $`\alpha`$ **no** es inversible la matriz $`\begin{bmatrix}-\alpha & \alpha-1 & \alpha+1 \\ 1 & 2 & 3 \\ 2-\alpha & \alpha+3 & \alpha+7\end{bmatrix}`$?
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-F₃=F₁+2F₂ para todo α. Luego det A=0, singular para **todo α real**.
+Miramos las filas: si a la primera le sumamos el doble de la segunda, da $`(2-\alpha,\ \alpha+3,\ \alpha+7),`$ que es la tercera.
+
+Como una fila es combinación de las otras, el determinante es 0 siempre. **No es inversible para ningún valor de α**, es decir, la respuesta es: todos los reales.
 
 </details>
 
@@ -155,28 +260,56 @@ F₃=F₁+2F₂ para todo α. Luego det A=0, singular para **todo α real**.
 
 ### Ejercicio 3.9
 
-Clasificar por k el sistema A=$`\begin{bmatrix}1 & 1 & 1 \\ 2 & k & 1 \\ 3 & 1 & k\end{bmatrix}`$, b=$`\begin{bmatrix}1 \\ 2 \\ k + 2\end{bmatrix}`$.
+Para el sistema $`x+y+z=1;`$ $`2x+ky+z=2;`$ $`3x+y+kz=k+2,`$ hallá los valores de $`k`$ que lo hacen:
+
+**a)** compatible determinado;
+
+**b)** compatible indeterminado;
+
+**c)** incompatible.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-det A=$`\left(k - 4\right) \left(k - 1\right)`$. SCD fuera de [1, 4].
+Calculamos el determinante de la matriz de coeficientes: $`k^2-5k+4=(k-1)(k-4).`$
 
-Para k=1: **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
+**Si** $`k\neq 1`$ **y** $`k\neq 4,`$ el determinante no es cero y hay solución única. Los otros dos valores se estudian aparte.
 
-$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 2 & 1 & 1 & 2 \\ 3 & 1 & 1 & 3\end{bmatrix}`$ → $`\begin{bmatrix}1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$.
+**Si** $`k=1.`$ Escribimos la matriz ampliada y reducimos por filas:
 
-Operaciones: F2 ← F2 − (2)F1; F3 ← F3 − (3)F1; F2 ← F2/(-1); F1 ← F1 − (1)F2; F3 ← F3 − (-2)F2.
+$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 2 & 1 & 1 & 2 \\ 3 & 1 & 1 & 3\end{bmatrix}`$
 
-Rangos: r(A)=2, r([A|b])=2, incógnitas=3. **SCI**. Solución: $`\left( 1, \  - x_{3}, \  x_{3}\right)`$. Variables libres: x_3. Se verifica sustituyendo en las ecuaciones originales.
+F₂ → F₂ − 2F₁; F₃ → F₃ − 3F₁:
 
-Para k=4: **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
+$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 0 & -1 & -1 & 0 \\ 0 & -2 & -2 & 0\end{bmatrix}`$
 
-$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 2 & 4 & 1 & 2 \\ 3 & 1 & 4 & 6\end{bmatrix}`$ → $`\begin{bmatrix}1 & 0 & \frac{3}{2} & 0 \\ 0 & 1 & - \frac{1}{2} & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}`$.
+F₂ → −F₂; F₃ → F₃ + 2F₂:
 
-Operaciones: F2 ← F2 − (2)F1; F3 ← F3 − (3)F1; F2 ← F2/(2); F1 ← F1 − (1)F2; F3 ← F3 − (-2)F2; F3 ← F3/(3); F1 ← F1 − (1)F3.
+$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
 
-Rangos: r(A)=2, r([A|b])=3, incógnitas=3. Hay una fila contradictoria; **SI (sin solución)**.
+F₁ → F₁ − F₂:
+
+$`\begin{bmatrix}1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$
+
+**Sistema compatible indeterminado (SCI): tiene infinitas soluciones.**
+
+$`x = 1;`$ $`y = - z,`$ con $`z`$ libre.
+
+**Si** $`k=4.`$ Escribimos la matriz ampliada y reducimos por filas:
+
+$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 2 & 4 & 1 & 2 \\ 3 & 1 & 4 & 6\end{bmatrix}`$
+
+F₂ → F₂ − 2F₁; F₃ → F₃ − 3F₁:
+
+$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 0 & 2 & -1 & 0 \\ 0 & -2 & 1 & 3\end{bmatrix}`$
+
+F₃ → F₃ + F₂:
+
+$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 0 & 2 & -1 & 0 \\ 0 & 0 & 0 & 3\end{bmatrix}`$
+
+La fila 3 dice $`0 = 3,`$ que es imposible. **Sistema incompatible: no tiene solución.**
+
+**Respuesta:** a) k ≠ 1 y k ≠ 4; b) k = 1; c) k = 4.
 
 </details>
 
@@ -184,27 +317,27 @@ Rangos: r(A)=2, r([A|b])=3, incógnitas=3. Hay una fila contradictoria; **SI (si
 
 ### Ejercicio 3.10
 
-Clasificar por k el sistema opcional A=$`\begin{bmatrix}1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k^{2}\end{bmatrix}`$, b=$`\begin{bmatrix}1 \\ 1 \\ k\end{bmatrix}`$.
+(Opcional) Lo mismo para el sistema $`x+y+z=1;`$ $`x+ky+z=1;`$ $`x+y+k^2z=k`$:
+
+**a)** compatible determinado;
+
+**b)** compatible indeterminado;
+
+**c)** incompatible.
 
 <details>
 <summary><b>Ver solución</b></summary>
 
-det A=$`\left(k - 1\right)^{2} \left(k + 1\right)`$. SCD fuera de [-1, 1].
+Le restamos la primera ecuación a las otras dos:
 
-Para k=-1: **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
+$`(k-1)y=0;`$ $`(k^2-1)z=k-1`$
 
-$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 1 & -1 & 1 & 1 \\ 1 & 1 & 1 & -1\end{bmatrix}`$ → $`\begin{bmatrix}1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}`$.
+**Si** $`k\neq 1`$ **y** $`k\neq -1,`$ las dos se pueden despejar y hay solución única.
 
-Operaciones: F2 ← F2 − (1)F1; F3 ← F3 − (1)F1; F2 ← F2/(-2); F1 ← F1 − (1)F2; F3 ← F3/(-2); F1 ← F1 − (1)F3.
+**Si** $`k=1,`$ las dos dicen $`0=0.`$ Queda solo $`x+y+z=1`$: infinitas soluciones, con $`y`$ y $`z`$ libres.
 
-Rangos: r(A)=2, r([A|b])=3, incógnitas=3. Hay una fila contradictoria; **SI (sin solución)**.
+**Si** $`k=-1,`$ la segunda dice $`0=-2`$: no hay solución.
 
-Para k=1: **Idea.** Construimos la aumentada y reducimos por Gauss–Jordan.
-
-$`\begin{bmatrix}1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1\end{bmatrix}`$ → $`\begin{bmatrix}1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0\end{bmatrix}`$.
-
-Operaciones: F2 ← F2 − (1)F1; F3 ← F3 − (1)F1.
-
-Rangos: r(A)=1, r([A|b])=1, incógnitas=3. **SCI**. Solución: $`\left( - x_{2} - x_{3} + 1, \  x_{2}, \  x_{3}\right)`$. Variables libres: x_2, x_3. Se verifica sustituyendo en las ecuaciones originales.
+**Respuesta:** a) k ≠ 1 y k ≠ −1; b) k = 1; c) k = −1.
 
 </details>
